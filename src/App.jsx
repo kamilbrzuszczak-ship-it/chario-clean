@@ -81,7 +81,7 @@ export default function App() {
         }
         .c-nav-links {
           display: flex; gap: 36px;
-          font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+          font-size: 15px; letter-spacing: 0.25em; text-transform: uppercase;
           color: var(--muted);
         }
         .c-nav-links a {
