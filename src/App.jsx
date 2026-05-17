@@ -1,26 +1,28 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 export default function App() {
+  const rootRef = useRef(null)
+
   useEffect(() => {
+    if (!rootRef.current) return
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) =>
-          e.target.classList.toggle('visible', e.isIntersecting)
+          e.target.classList.toggle('c-visible', e.isIntersecting)
         ),
       { threshold: 0.08 }
     )
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+    rootRef.current.querySelectorAll('.c-reveal').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
 
   return (
-    <div className="chario-root">
+    <div className="chario-root" ref={rootRef}>
       <style>{`
         :root {
           --bg: #080604;
           --surface: #110e0a;
           --amber: #B87A3D;
-          --gold: #C4934A;
           --cream: #f0ebe0;
           --muted: #7a6a5a;
           --border: rgba(184,122,61,0.15);
@@ -33,8 +35,8 @@ export default function App() {
           overflow-x: hidden;
         }
 
-        .display { font-family: 'Cormorant Garamond', serif; }
-        .label {
+        .c-display { font-family: 'Cormorant Garamond', serif; }
+        .c-label {
           font-size: 10px;
           letter-spacing: 0.35em;
           text-transform: uppercase;
@@ -43,14 +45,24 @@ export default function App() {
         }
 
         /* ── Scroll reveal ── */
-        .reveal {
+        .c-reveal {
           opacity: 0;
           transform: translateY(32px);
           transition: opacity 0.9s ease, transform 0.9s ease;
         }
-        .reveal.visible {
+        .c-reveal.c-visible {
           opacity: 1;
           transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .c-reveal {
+            transition: opacity 0.3s ease;
+            transform: none;
+          }
+          .c-reveal.c-visible {
+            transform: none;
+          }
         }
 
         /* ── Nav ── */
@@ -77,6 +89,11 @@ export default function App() {
           transition: color 0.2s;
         }
         .c-nav-links a:hover { color: var(--cream); }
+        .c-nav-links a:focus-visible {
+          color: var(--cream);
+          outline: 1px solid var(--amber);
+          outline-offset: 4px;
+        }
 
         /* ── Hero ── */
         .c-hero {
@@ -134,6 +151,11 @@ export default function App() {
           white-space: nowrap;
         }
         .c-btn-outline:hover { background: rgba(184,122,61,0.12); }
+        .c-btn-outline:focus-visible {
+          outline: 1px solid var(--amber);
+          outline-offset: 4px;
+          background: rgba(184,122,61,0.12);
+        }
         .c-btn-solid {
           padding: 18px 52px;
           background: var(--cream);
@@ -144,6 +166,11 @@ export default function App() {
           transition: opacity 0.2s;
         }
         .c-btn-solid:hover { opacity: 0.88; }
+        .c-btn-solid:focus-visible {
+          outline: 2px solid var(--amber);
+          outline-offset: 4px;
+          opacity: 0.88;
+        }
 
         /* ── Manifesto ── */
         .c-manifesto {
@@ -354,11 +381,46 @@ export default function App() {
           font-size: 10px; letter-spacing: 0.2em;
           text-transform: uppercase; color: var(--muted);
         }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+          .c-nav { padding: 24px 32px; }
+          .c-hero-content { padding: 0 32px 56px; }
+          .c-manifesto { padding: 72px 32px; }
+          .c-stats { flex-wrap: wrap; justify-content: center; }
+          .c-stat { padding: 16px 32px; }
+          .c-about { grid-template-columns: 1fr; }
+          .c-about-img { min-height: 360px; display: block; }
+          .c-about-img::after { background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%); }
+          .c-about-text { padding: 56px 32px; }
+          .c-philosophy { padding: 72px 32px; }
+          .c-gallery { padding: 72px 32px; }
+          .c-lifestyle { height: 60vh; }
+          .c-cta { padding: 96px 32px; }
+          .c-footer { padding: 24px 32px; }
+        }
+
+        @media (max-width: 768px) {
+          .c-nav-links { display: none; }
+          .c-hero-content { flex-direction: column; align-items: flex-start; gap: 24px; padding: 0 24px 48px; }
+          .c-hero-aside { align-items: flex-start; flex-direction: row; gap: 16px; }
+          .c-hero-tag { writing-mode: horizontal-tb; transform: none; }
+          .c-manifesto { padding: 56px 24px; gap: 40px; }
+          .c-stat { padding: 12px 24px; }
+          .c-phil-grid { grid-template-columns: 1fr; }
+          .c-gallery-grid { grid-template-columns: 1fr; grid-template-rows: 280px 200px 200px; }
+          .c-gimg-tall { grid-row: span 1; }
+          .c-about-text { padding: 48px 24px; }
+          .c-philosophy { padding: 56px 24px; }
+          .c-gallery { padding: 56px 24px; }
+          .c-cta { padding: 72px 24px; }
+          .c-footer { flex-direction: column; gap: 8px; padding: 20px 24px; }
+        }
       `}</style>
 
       {/* ── NAVIGATION ── */}
       <nav className="c-nav">
-        <div className="c-nav-logo display">Chario</div>
+        <a href="/" className="c-nav-logo c-display" style={{ textDecoration: 'none', color: 'inherit' }}>Chario</a>
         <div className="c-nav-links">
           <a href="#about">O nas</a>
           <a href="#philosophy">Technologie</a>
@@ -372,7 +434,7 @@ export default function App() {
         <div className="c-hero-bg" />
         <div className="c-hero-overlay" />
         <div className="c-hero-content">
-          <h1 className="c-hero-title display">
+          <h1 className="c-hero-title c-display">
             Włoskie<br />
             kolumny<br />
             stworzone<br />
@@ -380,39 +442,39 @@ export default function App() {
           </h1>
           <div className="c-hero-aside">
             <span className="c-hero-tag">Milano — Since 1975</span>
-            <button className="c-btn-outline">Poznaj kolekcję →</button>
+            <button type="button" className="c-btn-outline">Poznaj kolekcję →</button>
           </div>
         </div>
       </section>
 
       {/* ── MANIFESTO ── */}
-      <section className="c-manifesto reveal">
-        <p className="label">Filozofia</p>
-        <blockquote className="c-manifesto-quote display">
+      <section className="c-manifesto c-reveal">
+        <p className="c-label">Filozofia</p>
+        <blockquote className="c-manifesto-quote c-display">
           „Dźwięk bez kompromisów — dokładnie tak jak zamierzył artysta."
         </blockquote>
         <div className="c-stats">
           <div className="c-stat">
-            <div className="c-stat-num display">50</div>
+            <div className="c-stat-num c-display">50</div>
             <div className="c-stat-label">lat rzemiosła</div>
           </div>
           <div className="c-stat">
-            <div className="c-stat-num display">100%</div>
+            <div className="c-stat-num c-display">100%</div>
             <div className="c-stat-label">Made in Italy</div>
           </div>
           <div className="c-stat">
-            <div className="c-stat-num display">Milano</div>
+            <div className="c-stat-num c-display">Milano</div>
             <div className="c-stat-label">od 1975 roku</div>
           </div>
         </div>
       </section>
 
       {/* ── ABOUT ── */}
-      <section id="about" className="c-about reveal">
+      <section id="about" className="c-about c-reveal">
         <div className="c-about-img" />
         <div className="c-about-text">
-          <p className="label">O firmie</p>
-          <h2 className="display">
+          <p className="c-label">O firmie</p>
+          <h2 className="c-display">
             Ponad 50 lat<br />
             włoskiego<br />
             rzemiosła audio.
@@ -428,16 +490,16 @@ export default function App() {
             na głośniki o naturalnej, przestrzennej scenie — dokładnie takiej jak
             w sali koncertowej.
           </p>
-          <div className="c-about-deco display" aria-hidden="true">1975</div>
+          <div className="c-about-deco c-display" aria-hidden="true">1975</div>
         </div>
       </section>
 
       {/* ── PHILOSOPHY ── */}
-      <section id="philosophy" className="c-philosophy reveal">
+      <section id="philosophy" className="c-philosophy c-reveal">
         <div className="c-philosophy-header">
           <div>
-            <p className="label" style={{ marginBottom: '14px' }}>Technologie</p>
-            <h2 className="display">Trzy filary Chario</h2>
+            <p className="c-label" style={{ marginBottom: '14px' }}>Technologie</p>
+            <h2 className="c-display">Trzy filary Chario</h2>
           </div>
         </div>
         <div className="c-phil-grid">
@@ -460,7 +522,7 @@ export default function App() {
           ].map(({ n, title, body }) => (
             <div key={n} className="c-phil-card">
               <div className="c-phil-num">{n}</div>
-              <h3 className="display">{title}</h3>
+              <h3 className="c-display">{title}</h3>
               <p>{body}</p>
             </div>
           ))}
@@ -468,31 +530,31 @@ export default function App() {
       </section>
 
       {/* ── GALLERY ── */}
-      <section id="gallery" className="c-gallery reveal">
-        <p className="label" style={{ marginBottom: '14px' }}>Kolekcja</p>
-        <h2 className="display">Ikoniczne serie</h2>
+      <section id="gallery" className="c-gallery c-reveal">
+        <p className="c-label" style={{ marginBottom: '14px' }}>Kolekcja</p>
+        <h2 className="c-display">Ikoniczne serie</h2>
         <div className="c-gallery-grid">
           <div className="c-gimg c-gimg-tall">
-            <img src="/img/img_0_1440x1014.jpg" alt="Chario Academy Series" />
+            <img src="/img/img_0_1440x1014.jpg" alt="Chario Academy Series" loading="lazy" />
             <div className="c-gimg-caption">Academy Series</div>
           </div>
           <div className="c-gimg">
-            <img src="/img/img_4_1440x1014.jpg" alt="Chario Constellation Series" />
+            <img src="/img/img_4_1440x1014.jpg" alt="Chario Constellation Series" loading="lazy" />
             <div className="c-gimg-caption">Constellation Series</div>
           </div>
           <div className="c-gimg">
-            <img src="/img/img_6_1257x1800.jpg" alt="Chario craftsmanship detail" />
+            <img src="/img/img_6_1257x1800.jpg" alt="Chario craftsmanship detail" loading="lazy" />
             <div className="c-gimg-caption">Craftsmanship</div>
           </div>
         </div>
       </section>
 
       {/* ── LIFESTYLE ── */}
-      <section className="c-lifestyle reveal">
+      <section className="c-lifestyle c-reveal">
         <div className="c-lifestyle-bg" />
         <div className="c-lifestyle-overlay" />
         <div className="c-lifestyle-content">
-          <blockquote className="display">
+          <blockquote className="c-display">
             „Poczuj różnicę<br />
             prawdziwego Hi‑Fi."
           </blockquote>
@@ -501,9 +563,9 @@ export default function App() {
       </section>
 
       {/* ── CTA / CONTACT ── */}
-      <section id="contact" className="c-cta reveal">
-        <p className="label" style={{ marginBottom: '20px' }}>Kontakt</p>
-        <h2 className="display">
+      <section id="contact" className="c-cta c-reveal">
+        <p className="c-label" style={{ marginBottom: '20px' }}>Kontakt</p>
+        <h2 className="c-display">
           Doświadcz<br />
           prawdziwego<br />
           włoskiego Hi‑Fi.
@@ -513,7 +575,7 @@ export default function App() {
           pięciu dekad tworzy jedne z najbardziej charakterystycznych włoskich
           systemów głośnikowych.
         </p>
-        <button className="c-btn-solid">Discover Chario</button>
+        <button type="button" className="c-btn-solid">Discover Chario</button>
       </section>
 
       {/* ── FOOTER ── */}
