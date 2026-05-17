@@ -37,7 +37,7 @@ export default function App() {
 
         .c-display { font-family: 'Cormorant Garamond', serif; }
         .c-label {
-          font-size: 10px;
+          font-size: 13px;
           letter-spacing: 0.35em;
           text-transform: uppercase;
           color: var(--amber);
@@ -125,7 +125,7 @@ export default function App() {
         }
         .c-hero-title {
           font-family: 'Cormorant Garamond', serif;
-          font-size: clamp(72px, 10vw, 140px);
+          font-size: clamp(60px, 8vw, 112px);
           line-height: 0.88;
           font-weight: 400;
           letter-spacing: -0.01em;
@@ -137,7 +137,7 @@ export default function App() {
           padding-bottom: 6px;
         }
         .c-hero-tag {
-          font-size: 10px; letter-spacing: 0.35em;
+          font-size: 12px; letter-spacing: 0.35em;
           text-transform: uppercase; color: var(--amber);
           writing-mode: vertical-rl; transform: rotate(180deg);
         }
@@ -181,7 +181,7 @@ export default function App() {
         }
         .c-manifesto-quote {
           font-family: 'Cormorant Garamond', serif;
-          font-size: clamp(32px, 5vw, 72px);
+          font-size: clamp(26px, 4vw, 58px);
           font-style: italic; font-weight: 300;
           line-height: 1.15; max-width: 920px;
         }
@@ -198,7 +198,7 @@ export default function App() {
           font-weight: 300; color: var(--amber); line-height: 1;
         }
         .c-stat-label {
-          font-size: 9px; letter-spacing: 0.3em;
+          font-size: 11px; letter-spacing: 0.3em;
           text-transform: uppercase; color: var(--muted);
           margin-top: 8px;
         }
@@ -234,7 +234,7 @@ export default function App() {
         }
         .c-about-text h2 {
           font-family: 'Cormorant Garamond', serif;
-          font-size: clamp(40px, 5vw, 68px);
+          font-size: clamp(34px, 4vw, 56px);
           line-height: 1.02; font-weight: 400;
           position: relative; z-index: 1;
         }
@@ -255,7 +255,7 @@ export default function App() {
         }
         .c-philosophy-header h2 {
           font-family: 'Cormorant Garamond', serif;
-          font-size: clamp(40px, 5vw, 68px);
+          font-size: clamp(34px, 4vw, 56px);
           line-height: 1; font-weight: 400;
         }
         .c-phil-grid {
@@ -268,13 +268,13 @@ export default function App() {
         }
         .c-phil-card:hover { background: var(--surface); }
         .c-phil-num {
-          font-size: 10px; letter-spacing: 0.35em;
+          font-size: 15px; letter-spacing: 0.35em;
           color: var(--amber); margin-bottom: 36px;
           font-family: 'IBM Plex Mono', monospace;
         }
         .c-phil-card h3 {
           font-family: 'Cormorant Garamond', serif;
-          font-size: clamp(28px, 2.5vw, 40px);
+          font-size: clamp(24px, 2vw, 34px);
           margin-bottom: 18px; font-weight: 400;
         }
         .c-phil-card p {
@@ -289,7 +289,7 @@ export default function App() {
         }
         .c-gallery h2 {
           font-family: 'Cormorant Garamond', serif;
-          font-size: clamp(40px, 5vw, 68px);
+          font-size: clamp(34px, 4vw, 56px);
           margin-bottom: 44px; font-weight: 400;
         }
         .c-gallery-grid {
@@ -344,13 +344,13 @@ export default function App() {
         }
         .c-lifestyle-content blockquote {
           font-family: 'Cormorant Garamond', serif;
-          font-size: clamp(48px, 7vw, 96px);
+          font-size: clamp(40px, 6vw, 80px);
           font-style: italic; font-weight: 300;
           line-height: 1.08;
         }
         .c-lifestyle-content cite {
           display: block; margin-top: 24px;
-          font-size: 10px; letter-spacing: 0.35em;
+          font-size: 13px; letter-spacing: 0.35em;
           text-transform: uppercase; color: var(--amber);
           font-style: normal;
           font-family: 'IBM Plex Mono', monospace;
@@ -364,7 +364,7 @@ export default function App() {
         }
         .c-cta h2 {
           font-family: 'Cormorant Garamond', serif;
-          font-size: clamp(60px, 9vw, 130px);
+          font-size: clamp(50px, 7vw, 104px);
           line-height: 0.90; font-weight: 400;
           margin-bottom: 44px;
         }
