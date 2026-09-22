@@ -1,0 +1,146 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   RWD — trzy progi: 1080 (rozluźnienie siatek), 900 (nawigacja mobilna
+   + kolumny na stos), 560 (telefon).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1080px) {
+  .history {
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+  .history__aside { position: static; }
+  .history__figure img { aspect-ratio: 16 / 9; }
+
+  .craft__head { grid-template-columns: 1fr; align-items: start; }
+
+  .site-footer__inner { grid-template-columns: 1fr; }
+}
+
+/* ══ NAWIGACJA MOBILNA ════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  /* Trzy kolumny mają sens tylko na szerokim ekranie. */
+  .cols,
+  .techgrid { grid-template-columns: 1fr; }
+
+  /* backdrop-filter tworzy blok zawierający dla potomków position:fixed —
+     z nim nakładka .nav zakotwiczyłaby się w nagłówku, nie w viewporcie. */
+  .site-header.is-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(11, 9, 7, 0.94);
+  }
+
+  .nav-toggle { display: block; }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: rgba(11, 9, 7, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s var(--ease), visibility 0.35s;
+  }
+  .nav.is-open { opacity: 1; visibility: visible; }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+  .nav__list a {
+    display: block;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    letter-spacing: 0.24em;
+  }
+  .nav__list a::after { display: none; }
+
+  /* Przycisk musi zostać nad nakładką, żeby dało się ją zamknąć. */
+  .nav-toggle { position: relative; z-index: 95; }
+
+  /* ── Hero na stos ── */
+  .hero { min-height: 0; padding-bottom: 0; }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    /* Wybieganie poza siatkę ma sens tylko w układzie dwukolumnowym. */
+    padding-inline: var(--gutter);
+  }
+  .hero__media {
+    order: -1;
+    justify-content: center;
+    background-position: center;
+  }
+  .hero__media img {
+    max-width: 22rem;
+    max-height: 46svh;
+    margin-inline: auto;
+  }
+  .hero__title-sub { max-width: 46ch; }
+
+  .factbar { grid-template-columns: repeat(2, 1fr); }
+  .factbar__item:nth-child(odd)  { border-left: 0; padding-left: 0; }
+  .factbar__item:nth-child(n+3)  { border-top: 1px solid var(--line); }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .gallery__item--tall { grid-row: auto; }
+  .gallery__item--tall img { aspect-ratio: 16 / 10; flex: none; }
+
+  .site-header__inner { padding-block: 0.875rem; }
+}
+
+@media (max-width: 560px) {
+  .brand__meta { display: none; }
+  .brand__word { font-size: 1.25rem; }
+
+  .factbar { grid-template-columns: 1fr; }
+  .factbar__item {
+    border-left: 0;
+    padding-left: 0;
+    padding-block: 1.125rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .factbar__item:first-child { border-top: 0; }
+  .factbar dt { margin-bottom: 0; }
+  .factbar dd { text-align: right; }
+  .factbar__num {
+    display: inline;
+    font-size: 1.5rem;
+    margin-right: 0.35rem;
+  }
+
+  .factsheet > div { grid-template-columns: 1fr; gap: 0.25rem; }
+
+  .btn { width: 100%; }
+
+  .faq__item summary { gap: 1rem; }
+
+  .site-footer__nav ul { columns: 1; }
+
+  .showroom__meta > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  .showroom__contact { flex-direction: column; gap: 0.625rem; }
+}
+
+/* ── Ekrany bardzo szerokie: nie rozjeżdżaj typografii ──────────────── */
+@media (min-width: 1800px) {
+  :root { --maxw: 1440px; }
+}
+
+/* ── Druk ───────────────────────────────────────────────────────────── */
+@media print {
+  .site-header, .nav-toggle, .skip-link, .hero__actions { display: none; }
+  body { background: #fff; color: #000; }
+  .js .reveal { opacity: 1; transform: none; }
+  .faq__item { break-inside: avoid; }
+}

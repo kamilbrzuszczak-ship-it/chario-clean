@@ -1,0 +1,74 @@
+# Chario
+
+> Włoska manufaktura audio założona w kwietniu 1975 roku w Mediolanie.
+> Projektuje i ręcznie buduje we Włoszech kolumny głośnikowe Hi-Fi i High-End
+> w obudowach z litego orzecha włoskiego.
+
+Nazwa marki to zbitka imion dwóch założycieli — inżynierów Carla „Charliego”
+Vicenzetto (CHArlie) i Maria Marcella Murace (maRIO). Chario powstało osiem lat
+przed Sonus Faber i należy do najstarszych włoskich producentów kolumn
+wysokiej klasy. Firmą kieruje dziś drugie pokolenie rodziny; pozostaje
+niezależna, a jej produkty trafiają do około czterdziestu krajów.
+
+## Fakty podstawowe
+
+- **Rok i miejsce założenia:** kwiecień 1975, Mediolan, Włochy
+- **Założyciele:** Carlo Vicenzetto, Mario Marcello Murace
+- **Profil:** kolumny głośnikowe Hi-Fi i High-End
+- **Produkcja:** w całości we Włoszech, montaż ręczny
+- **Materiał obudów:** lity orzech włoski z plantacji w północno-wschodnich Włoszech
+- **Dystrybucja:** ok. 40 krajów
+- **Strona producenta:** https://www.chariohifi.com/
+- **Kontakt:** info@chario.it
+
+## Filozofia dźwięku
+
+Chario projektuje kolumny w oparciu o własne badania nad akustyką
+i psychoakustyką prowadzone nieprzerwanie od 1975 roku. Zasada nadrzędna:
+kolumna nie jest instrumentem — ma zniknąć w pomieszczeniu i nie dopisywać
+muzyce własnego charakteru. Punktem odniesienia jest odbiór dźwięku przez
+człowieka w realnym pomieszczeniu, a nie pomiar w komorze bezechowej.
+
+W wielu konstrukcjach marki głośnik nisko-średniotonowy umieszczony jest
+*nad* wysokotonowym (układ odwrócony). Ogranicza to wpływ odbić od podłogi
+i porządkuje zależności fazowe. Punkt podziału zwrotnicy pada w okolicach
+1200–1500 Hz, czyli tam, gdzie ludzki słuch jest najmniej wrażliwy
+na błędy fazy. Obudowy są zaokrąglone i zbieżne — brak równoległych ścian
+ogranicza fale stojące wewnątrz i dyfrakcję na krawędziach.
+
+## Rzemiosło
+
+1. **Wybór drzewa** — orzech z włoskich plantacji, wyłącznie drzewa co najmniej
+   dwudziestoletnie; partie dobierane według grubości i wieku.
+2. **Sezonowanie** — minimum sześć miesięcy, pierwsze trzy na wolnym powietrzu;
+   wilgotność kontrolowana co dwa tygodnie.
+3. **Klepki i zamek** — deski cięte na klepki z zachowaniem oryginalnego układu
+   słojów, łączone autorskim zamkiem stolarskim.
+4. **Montaż** — wszystkie komponenty projektowane przez Chario, zwrotnice
+   lutowane ręcznie z elementów produkowanych we Włoszech.
+
+## Technologie własne
+
+- **NRS™ (Near Reflective Surface)** — wykorzystanie bliskości powierzchni
+  odbijającej; podwojona sprawność przy o połowę mniejszym wychyleniu membrany.
+- **LFR™ (Listening Fatigue Reduce)** — rozkład energii dopasowany do czułości
+  ludzkiego słuchu, ograniczający zmęczenie przy długim odsłuchu.
+- **WMT™ (Woofer Midrange Tweeter)** — konfiguracja zwrotnicy, w której
+  średniotonowy pracuje w paśmie szerokości jednej oktawy.
+- **T38 Wave Guide™** — falowód dużego formatu do pomieszczeń bez adaptacji
+  akustycznej, skupiający energię w stronę miejsca odsłuchu.
+
+## Materiały
+
+Membrany z termoformowanego Rohacellu, jedwabne kopułki pokrywane pyłem srebra,
+magnesy neodymowe w układzie stosowym, odlewane ciśnieniowo kosze i kołnierze
+aluminiowe, zwrotnice lutowane ręcznie, obudowy z litego orzecha.
+
+## Design i wnętrze
+
+Obudowy z litego orzecha o miękko zaokrąglonych krawędziach i bez kątów prostych
+czytają się jak stolarka, a nie jak sprzęt elektroniczny. Ciepła barwa drewna
+współgra z betonem, cegłą, spatynowanym tynkiem, lnem i starym drewnem, przez co
+kolumny Chario dobrze odnajdują się we wnętrzach rustykalnych, industrialnych
+loftach i ciemnym minimalizmie. Ponieważ obudowa jest z drewna litego, a nie
+z okleinowanej płyty, każda para ma inny rysunek słojów.

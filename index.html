@@ -1,20 +1,1020 @@
 <!DOCTYPE html>
 <html lang="pl">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
-    <title>Chario — Handcrafted Italian Loudspeakers</title>
-    <link rel="preload" as="image" href="/img/img_4_1440x1014.jpg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- ══ PRIMARY META ══════════════════════════════════════════════════════
+     SITE_URL placeholder: https://chario.pl
+     Zmieniasz domenę? Podmień ją tutaj, w public/sitemap.xml,
+     public/robots.txt i public/llms.txt.
+     ═══════════════════════════════════════════════════════════════════ -->
+<title>Chario — włoska manufaktura kolumn głośnikowych z Mediolanu od 1975</title>
+<meta name="description" content="Chario to włoska manufaktura audio założona w 1975 roku w Mediolanie. Kolumny głośnikowe z litego orzecha, budowane ręcznie we Włoszech — pół wieku badań nad psychoakustyką i tradycji stolarskiej." />
+<link rel="canonical" href="https://chario.pl/" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="theme-color" content="#0B0907" />
+<meta name="color-scheme" content="dark" />
+
+<!-- ══ OPEN GRAPH / TWITTER ═══════════════════════════════════════════ -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pl_PL" />
+<meta property="og:site_name" content="Chario" />
+<meta property="og:title" content="Chario — włoska manufaktura kolumn głośnikowych od 1975" />
+<meta property="og:description" content="Kolumny z litego orzecha, budowane ręcznie pod Mediolanem. Pół wieku badań nad psychoakustyką, zero kompromisów w drewnie." />
+<meta property="og:url" content="https://chario.pl/" />
+<meta property="og:image" content="https://chario.pl/img/walnut-macro-1800x937.jpg" />
+<meta property="og:image:width" content="1800" />
+<meta property="og:image:height" content="937" />
+<meta property="og:image:alt" content="Makro boku kolumny Chario — rysunek słojów litego orzecha włoskiego" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chario — włoska manufaktura kolumn głośnikowych od 1975" />
+<meta name="twitter:description" content="Kolumny z litego orzecha, budowane ręcznie pod Mediolanem. Pół wieku badań nad psychoakustyką." />
+<meta name="twitter:image" content="https://chario.pl/img/walnut-macro-1800x937.jpg" />
+
+<!-- ══ ICONS ══════════════════════════════════════════════════════════ -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="mask-icon" href="/favicon.svg" color="#C08A4B" />
+
+<!-- ══ FONTS ══════════════════════════════════════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,300..500&amp;family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,400..500,0..100,0..1&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,300..500&amp;family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,400..500,0..100,0..1&amp;display=swap" />
+
+<!-- ══ LCP PRELOAD ════════════════════════════════════════════════════ -->
+<link rel="preload" as="image" href="/img/hero-aviator-1273x1800.jpg" fetchpriority="high" />
+
+<!-- Flaga JS: dopiero jej obecność pozwala CSS ukryć elementy .reveal.
+     Bez JS strona renderuje się w całości. -->
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Przejdź do treści</a>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     HEADER
+     ═══════════════════════════════════════════════════════════════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="site-header__inner">
+    <a class="brand" href="#top" aria-label="Chario — strona główna">
+      <span class="brand__word">Chario</span>
+      <span class="brand__meta">Milano · 1975</span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="Nawigacja główna">
+      <ul class="nav__list">
+        <li><a href="#wnetrze">Wnętrze</a></li>
+        <li><a href="#marka">Marka</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#filozofia">Filozofia</a></li>
+        <li><a href="#rzemioslo">Rzemiosło</a></li>
+        <li><a href="#technologie">Technologie</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="primaryNav"
+            aria-label="Otwórz menu">
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ════════════════════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="hero__grid">
+
+    <div class="hero__text">
+      <p class="eyebrow">Manufaktura audio · Mediolan · od 1975</p>
+
+      <h1 class="hero__title">
+        <span class="hero__title-lead">Głośnik ma zniknąć.<br />Zostać ma muzyka.</span>
+        <span class="hero__title-sub">Chario — włoska manufaktura kolumn głośnikowych
+        z litego orzecha, projektowanych i budowanych pod Mediolanem od 1975 roku.</span>
+      </h1>
+
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="#filozofia">Poznaj filozofię</a>
+        <a class="btn btn--ghost" href="#rzemioslo">Zobacz rzemiosło</a>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <img src="/img/hero-aviator-1273x1800.jpg"
+           width="1273" height="1800" fetchpriority="high" decoding="async"
+           alt="Para monitorów Chario z serii Aviator — czarne fronty i zaokrąglone boki z litego orzecha, na czarnym tle z odbiciem" />
+    </div>
+
+  </div>
+
+  <dl class="factbar">
+    <div class="factbar__item">
+      <dt>Rok założenia</dt>
+      <dd><span class="factbar__num">1975</span> Mediolan</dd>
+    </div>
+    <div class="factbar__item">
+      <dt>Produkcja</dt>
+      <dd><span class="factbar__num">100%</span> Made in Italy</dd>
+    </div>
+    <div class="factbar__item">
+      <dt>Sezonowanie drewna</dt>
+      <dd><span class="factbar__num">6+</span> miesięcy</dd>
+    </div>
+    <div class="factbar__item">
+      <dt>Obecność na świecie</dt>
+      <dd><span class="factbar__num">~40</span> krajów</dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     WNĘTRZE — kolumna jako element wystroju
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--interior" id="wnetrze" aria-labelledby="wnetrze-h">
+  <div class="wrap">
+    <p class="eyebrow reveal">Design we wnętrzu</p>
+    <h2 class="h2 reveal" id="wnetrze-h">Meble, które grają</h2>
+
+    <div class="cols cols--2">
+      <p class="lede reveal">
+        Kolumna Chario stoi w pokoju przez dwadzieścia lat i przez dziewiętnaście
+        z nich milczy. Dlatego musi wyglądać jak coś, co się wybrało — a nie
+        jak coś, co się toleruje.
+      </p>
+      <p class="body reveal">
+        Lity orzech, miękko zaokrąglone krawędzie i brak kątów prostych sprawiają,
+        że obudowa czyta się jak stolarka, nie jak elektronika. To jedyny materiał
+        w tym wnętrzu, który żyje: ciemnieje z latami, łapie światło inaczej rano
+        i inaczej wieczorem, ma sęk tam, gdzie drzewo miało gałąź. W surowym wnętrzu —
+        przy betonie, cegle, spatynowanym tynku, lnie i starym dębie — orzech Chario
+        nie kontrastuje z resztą, tylko ją dopowiada.
+      </p>
+    </div>
+  </div>
+
+  <figure class="interior-hero reveal">
+    <img src="/img/img_8_1700x1001.jpg" loading="lazy" decoding="async"
+         width="1700" height="1001"
+         alt="Industrialny loft z betonowymi ścianami, wysokimi oknami i parą monitorów Chario na dedykowanych statywach" />
+    <figcaption>
+      Beton, stal, len i orzech. Kolumna nie walczy o uwagę — dopełnia wnętrze.
+    </figcaption>
+  </figure>
+
+  <div class="wrap">
+    <ul class="rooms">
+      <li class="room reveal">
+        <img src="/img/img_1_323x202.jpg" loading="lazy" decoding="async"
+             width="323" height="202"
+             alt="Rustykalny salon ze spatynowaną ścianą, sztukaterią i kolumną w drewnianej obudowie" />
+        <h3 class="h3">Wnętrze rustykalne</h3>
+        <p class="body">Spatynowany tynk, stare ramy, nieregularna faktura — orzech wchodzi tu jak element, który zawsze tam stał.</p>
+      </li>
+      <li class="room reveal">
+        <img src="/img/img_5_323x202.jpg" loading="lazy" decoding="async"
+             width="323" height="202"
+             alt="Loft z dużymi stalowymi oknami, skórzaną sofą i kolumnami Chario w narożnikach"/>
+        <h3 class="h3">Loft industrialny</h3>
+        <p class="body">Stal i beton potrzebują przeciwwagi. Ciepłe drewno o miękkim profilu robi za nią lepiej niż lakier.</p>
+      </li>
+      <li class="room reveal">
+        <img src="/img/img_12_323x202.jpg" loading="lazy" decoding="async"
+             width="323" height="202"
+             alt="Ciemne minimalistyczne wnętrze z drewnianymi akcentami i smukłą kolumną głośnikową" />
+        <h3 class="h3">Ciemny minimalizm</h3>
+        <p class="body">Na grafitowej ścianie lity orzech jest jedynym ciepłym punktem — i dlatego staje się centrum kompozycji.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     MARKA — blok definicyjny (kluczowy pod GEO: odpowiada wprost
+     na pytanie "czym jest Chario")
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--intro" id="marka" aria-labelledby="marka-h">
+  <div class="wrap">
+    <p class="eyebrow reveal">Marka</p>
+    <h2 class="h2 reveal" id="marka-h">Czym jest Chario</h2>
+
+    <p class="lede reveal">
+      Chario to włoska manufaktura audio założona w kwietniu 1975 roku w Mediolanie
+      przez dwóch inżynierów — Carla „Charliego” Vicenzetto i Maria Marcella Murace.
+      Nazwa marki to zbitka ich imion. Od pół wieku firma projektuje i ręcznie buduje
+      kolumny głośnikowe w całości we Włoszech, łącząc własne badania nad psychoakustyką
+      z tradycją włoskiego stolarstwa.
+    </p>
+
+    <p class="body reveal">
+      Chario należy do wąskiego grona wytwórców, którzy wykonują u siebie wszystko:
+      przetworniki, zwrotnice i obudowy. Nie jest marką składającą gotowe podzespoły
+      w cudzej szafce — jest warsztatem, w którym drewno dobiera się tak samo uważnie
+      jak membranę. Powstała osiem lat przed Sonus Faber i do dziś pozostaje jednym
+      z najbardziej rozpoznawalnych włoskich głosów w świecie High-End.
+    </p>
+
+    <dl class="factsheet reveal">
+      <div><dt>Rok i miejsce założenia</dt><dd>kwiecień 1975, Mediolan, Włochy</dd></div>
+      <div><dt>Założyciele</dt><dd>Carlo Vicenzetto, Mario Marcello Murace</dd></div>
+      <div><dt>Profil</dt><dd>kolumny głośnikowe Hi-Fi i High-End</dd></div>
+      <div><dt>Materiał obudów</dt><dd>lity orzech włoski</dd></div>
+      <div><dt>Metoda produkcji</dt><dd>montaż ręczny, w całości we Włoszech</dd></div>
+      <div><dt>Własne technologie</dt><dd>NRS, LFR, WMT, T38 Wave Guide</dd></div>
+      <div><dt>Dystrybucja</dt><dd>ok. 40 krajów</dd></div>
+      <div><dt>Własność</dt><dd>niezależna firma rodzinna, drugie pokolenie</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     HISTORIA
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--history" id="historia" aria-labelledby="historia-h">
+  <div class="wrap history">
+
+    <div class="history__aside">
+      <p class="eyebrow reveal">Historia</p>
+      <h2 class="h2 reveal" id="historia-h">Pół wieku<br />pod Mediolanem</h2>
+      <figure class="history__figure reveal">
+        <img src="/img/img_10_1920x1285.jpg" loading="lazy" decoding="async"
+             width="1920" height="1285"
+             alt="Wnętrze stolarni Chario — piła taśmowa i sztaplowane deski orzecha czekające na obróbkę" />
+        <figcaption>Stolarnia Chario — drewno czeka tu miesiącami, zanim stanie się obudową.</figcaption>
+      </figure>
+    </div>
+
+    <ol class="timeline">
+      <li class="timeline__item reveal">
+        <span class="timeline__year">1975</span>
+        <h3 class="h3">CHArlie + maRIO</h3>
+        <p class="body">
+          W kwietniu dwaj inżynierowie z Mediolanu — Carlo Vicenzetto i Mario Marcello
+          Murace — zakładają firmę i sklejają jej nazwę ze swoich imion. Od pierwszego
+          dnia interesuje ich nie tyle pomiar w komorze bezechowej, co pytanie,
+          jak dźwięk zachowuje się w prawdziwym pokoju i jak odbiera go ludzkie ciało.
+        </p>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__year">Lata 80.</span>
+        <h3 class="h3">Wyjście poza Włochy</h3>
+        <p class="body">
+          Marka rusza w świat — najpierw na rynki azjatyckie, potem do Europy
+          Północnej i Środkowej. Sukces za granicą nie zmienia sposobu pracy:
+          produkcja zostaje we Włoszech, skala rośnie wolniej niż popyt.
+        </p>
+      </li>
+      <li class="timeline__item reveal">
+        <span class="timeline__year">Dziś</span>
+        <h3 class="h3">Drugie pokolenie</h3>
+        <p class="body">
+          Chario prowadzi dziś drugie pokolenie rodziny — nadal jako niezależna
+          manufaktura, nadal bez zewnętrznego kapitału. Kolumny trafiają
+          do około czterdziestu krajów, do dystrybutorów prowadzących
+          własne sale odsłuchowe.
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     FILOZOFIA
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--philosophy" id="filozofia" aria-labelledby="filozofia-h">
+
+  <figure class="pullquote">
+    <img class="pullquote__bg" src="/img/img_6_1257x1800.jpg" loading="lazy" decoding="async"
+         width="1257" height="1800"
+         alt="Zbliżenie na jedwabną kopułkę głośnika wysokotonowego Chario z wytłoczonym logo marki" />
+    <blockquote class="pullquote__text reveal">
+      <p>Kolumna nie jest instrumentem.<br />Ma zniknąć w pomieszczeniu<br />i zostawić samą muzykę.</p>
+    </blockquote>
+    <figcaption class="pullquote__cite">Zasada projektowa Chario, niezmienna od 1975 roku</figcaption>
+  </figure>
+
+  <div class="wrap">
+    <p class="eyebrow reveal">Filozofia</p>
+    <h2 class="h2 reveal" id="filozofia-h">Nauka jest naszym celem,<br />słuchanie — twoim</h2>
+
+    <div class="cols">
+      <div class="reveal">
+        <h3 class="h3">Psychoakustyka zamiast wykresu</h3>
+        <p class="body">
+          Od 1975 roku Chario prowadzi własne badania w dziedzinie akustyki
+          i psychoakustyki. Punktem odniesienia nie jest idealna charakterystyka
+          na papierze, lecz to, co naprawdę dociera do słuchacza: głowa, małżowiny,
+          klatka piersiowa i ramiona są częścią toru dźwięku tak samo jak przetwornik.
+          Kolumna projektowana pod pomiar w komorze bezechowej i kolumna projektowana
+          pod ludzkie ucho w zwykłym salonie to dwie różne konstrukcje.
+        </p>
+      </div>
+      <div class="reveal">
+        <h3 class="h3">Reprodukcja bez interpretacji</h3>
+        <p class="body">
+          Celem jest brak koloryzacji — dźwięk możliwie bliski żywemu wykonaniu,
+          bez dopisywania mu charakteru. Stąd technologia LFR, porządkująca rozkład
+          energii zgodnie z czułością ludzkiego słuchu: po trzech godzinach
+          słuchania nie ma się dość, tylko ochotę na kolejną płytę.
+        </p>
+      </div>
+      <div class="reveal">
+        <h3 class="h3">Odwrócony układ przetworników</h3>
+        <p class="body">
+          W wielu konstrukcjach Chario głośnik nisko-średniotonowy znajduje się
+          <em>nad</em> wysokotonowym, a nie pod nim. To nie stylizacja, tylko
+          konsekwencja pomiaru: taki układ ogranicza wpływ odbić od podłogi
+          i porządkuje fazę w newralgicznym zakresie. Punkt podziału pada
+          w okolicach 1200–1500 Hz — tam, gdzie słuch jest najmniej czuły
+          na błędy fazowe.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     RZEMIOSŁO — sekcja jasna (rytm: ciemno → światło warsztatu → ciemno)
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--craft theme-light" id="rzemioslo" aria-labelledby="rzemioslo-h">
+  <div class="wrap">
+
+    <header class="craft__head">
+      <div>
+        <p class="eyebrow reveal">Rzemiosło</p>
+        <h2 class="h2 reveal" id="rzemioslo-h">Droga od drzewa<br />do obudowy</h2>
+      </div>
+      <p class="body craft__intro reveal">
+        Obudowa Chario nie jest sklejką w okleinie. To lity orzech, cięty na klepki
+        i łączony zamkiem stolarskim — materiał, który musi najpierw przeżyć
+        pół roku suszenia, zanim w ogóle zostanie dopuszczony do warsztatu.
+      </p>
+    </header>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step__num">01</span>
+        <h3 class="h3">Wybór drzewa</h3>
+        <p class="body">
+          Drewno pochodzi wyłącznie z włoskich plantacji orzecha w północno-wschodniej
+          części kraju. Do obróbki trafiają wyłącznie drzewa co najmniej dwudziestoletnie —
+          młodsze nie mają jeszcze dojrzałego słoja. Partie dobiera się według grubości
+          i wieku, a las ma czas się odnowić.
+        </p>
+      </li>
+      <li class="step reveal">
+        <span class="step__num">02</span>
+        <h3 class="h3">Sezonowanie</h3>
+        <p class="body">
+          Pnie idą na deski, deski na co najmniej sześć miesięcy suszenia — pierwsze
+          trzy pod gołym niebem. Wilgotność sprawdza się co dwa tygodnie.
+          Pogoda decyduje, kiedy materiał będzie gotowy; kalendarz nie ma tu nic do rzeczy.
+        </p>
+      </li>
+      <li class="step reveal">
+        <span class="step__num">03</span>
+        <h3 class="h3">Klepki i zamek</h3>
+        <p class="body">
+          Wysuszone deski tnie się na klepki z zachowaniem oryginalnego układu słojów
+          z pierwszego cięcia. Klepki łączy się autorskim zamkiem, który trwale
+          je stabilizuje — dzięki temu obudowa nie pracuje i nie rozstraja się z latami.
+        </p>
+      </li>
+      <li class="step reveal">
+        <span class="step__num">04</span>
+        <h3 class="h3">Montaż</h3>
+        <p class="body">
+          Każdy komponent projektuje Chario, pod parametry konkretnego modelu.
+          Zwrotnice lutowane są ręcznie, z elementów produkowanych we Włoszech.
+          Każda para wychodzi z warsztatu inna, bo każde drzewo było inne.
+        </p>
+      </li>
+    </ol>
+
+    <div class="craft__gallery">
+      <figure class="reveal">
+        <img src="/img/img_9_1280x853.jpg" loading="lazy" decoding="async"
+             width="1280" height="853"
+             alt="Detal narożnika obudowy Chario — widoczne klepki z litego orzecha i miękko zaokrąglona krawędź" />
+        <figcaption>Klepka przy klepce: widać, gdzie kończy się jeden słój, a zaczyna kolejny.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="/img/img_7_1920x1080.jpg" loading="lazy" decoding="async"
+             width="1920" height="1080"
+             alt="Dłoń stolarza sprawdzająca krawędź świeżo oheblowanej deski pod światło okna" />
+        <figcaption>Ostatnia kontrola należy do dłoni, nie do suwmiarki.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="/img/serendipity-1043x1004.jpg" loading="lazy" decoding="async"
+             width="1043" height="1004"
+             alt="Kolumna Chario Academy Serendipity — rzeźbiarska, wygięta bryła z litego orzecha na jasnym tle" />
+        <figcaption>Efekt: bryła, w której nie ma ani jednej płaskiej, równoległej ścianki.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     TECHNOLOGIE
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--tech" id="technologie" aria-labelledby="technologie-h">
+  <div class="wrap">
+    <p class="eyebrow reveal">Technologie</p>
+    <h2 class="h2 reveal" id="technologie-h">Rozwiązania<br />własne Chario</h2>
+
+    <ul class="techgrid">
+      <li class="tech reveal">
+        <p class="tech__tag">NRS<span class="tm">™</span></p>
+        <h3 class="h3">Near Reflective Surface</h3>
+        <p class="body">
+          Świadome wykorzystanie bliskości powierzchni odbijającej. Sprawność rośnie
+          dwukrotnie przy o połowę mniejszym wychyleniu membrany — wyższe ciśnienie
+          akustyczne przy niższych zniekształceniach.
+        </p>
+      </li>
+      <li class="tech reveal">
+        <p class="tech__tag">LFR<span class="tm">™</span></p>
+        <h3 class="h3">Listening Fatigue Reduce</h3>
+        <p class="body">
+          Rozkład energii w paśmie dopasowany do tego, jak czułe jest ludzkie ucho
+          w poszczególnych zakresach. Efekt: wielogodzinny odsłuch bez zmęczenia,
+          które w Hi-Fi bierze się zwykle nie z głośności, lecz z nadmiaru.
+        </p>
+      </li>
+      <li class="tech reveal">
+        <p class="tech__tag">WMT<span class="tm">™</span></p>
+        <h3 class="h3">Woofer Midrange Tweeter</h3>
+        <p class="body">
+          Autorska konfiguracja zwrotnicy, w której średniotonowy pracuje w paśmie
+          szerokości zaledwie jednej oktawy. Daje to równomierny rozkład energii
+          i przejrzystość bez spłaszczania głębi sceny.
+        </p>
+      </li>
+    </ul>
+
+    <div class="materials reveal">
+      <h3 class="h3">Z czego to jest zrobione</h3>
+      <ul class="materials__list">
+        <li><strong>Membrany</strong> z termoformowanego Rohacellu</li>
+        <li><strong>Kopułki</strong> jedwabne pokrywane pyłem srebra</li>
+        <li><strong>Magnesy</strong> neodymowe w układzie stosowym</li>
+        <li><strong>Kosze i kołnierze</strong> odlewane ciśnieniowo z aluminium</li>
+        <li><strong>Zwrotnice</strong> lutowane ręcznie, komponenty z Włoch</li>
+        <li><strong>Obudowy</strong> z litego orzecha włoskiego</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     GALERIA
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--gallery" aria-labelledby="galeria-h">
+  <div class="wrap">
+    <p class="eyebrow reveal">Galeria</p>
+    <h2 class="h2 reveal" id="galeria-h">Rzeźby, które trzeba usłyszeć</h2>
+  </div>
+
+  <div class="gallery">
+    <figure class="gallery__item gallery__item--tall reveal">
+      <img src="/img/img_0_1440x1014.jpg" loading="lazy" decoding="async"
+           width="1440" height="1014"
+           alt="Monitor podstawkowy Chario — boczna ścianka z pionowych klepek orzecha, czarny front" />
+      <figcaption>Bok z klepek — każdy słój przechodzi przez całą wysokość obudowy.</figcaption>
+    </figure>
+    <figure class="gallery__item reveal">
+      <img src="/img/walnut-macro-1800x937.jpg" loading="lazy" decoding="async"
+           width="1800" height="937"
+           alt="Makro boku kolumny Chario — rysunek słojów orzecha i krawędź czarnego frontu z przetwornikiem" />
+      <figcaption>Rysunek słojów biegnie przez całą klepkę — nic tu nie jest okleiną.</figcaption>
+    </figure>
+    <figure class="gallery__item reveal">
+      <img src="/img/img_11_1440x1014.jpg" loading="lazy" decoding="async"
+           width="1440" height="1014"
+           alt="Dwie kolumny podłogowe Chario różnej wysokości w obudowach z litego orzecha" />
+      <figcaption>Proporcja bliższa meblarstwu niż elektronice użytkowej.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     FAQ — treść zduplikowana w JSON-LD FAQPage na dole dokumentu.
+     Zmieniasz pytanie tutaj? Zmień je również tam.
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="eyebrow reveal">FAQ</p>
+    <h2 class="h2 reveal" id="faq-h">Najczęstsze pytania</h2>
+
+    <div class="faq">
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Czym jest Chario?</h3></summary>
+        <div class="faq__body"><p class="body">
+          Chario to włoska manufaktura audio z Mediolanu, założona w 1975 roku,
+          specjalizująca się w kolumnach głośnikowych Hi-Fi i High-End.
+          Firma sama projektuje przetworniki, zwrotnice i obudowy, a całą produkcję
+          prowadzi we Włoszech. Obudowy powstają z litego orzecha włoskiego.
+        </p></div>
+      </details>
+
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Kiedy i przez kogo powstało Chario?</h3></summary>
+        <div class="faq__body"><p class="body">
+          Firma powstała w kwietniu 1975 roku w Mediolanie. Założyli ją dwaj
+          inżynierowie: Carlo „Charlie” Vicenzetto i Mario Marcello Murace.
+          Nazwa marki jest zbitką ich imion — CHArlie i maRIO. Chario działa
+          osiem lat dłużej niż Sonus Faber i należy do najstarszych włoskich
+          producentów kolumn wysokiej klasy.
+        </p></div>
+      </details>
+
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Gdzie produkowane są kolumny Chario?</h3></summary>
+        <div class="faq__body"><p class="body">
+          W całości we Włoszech, w zakładzie w rejonie Mediolanu. Chario należy
+          do wąskiego grona firm, które wykonują u siebie wszystkie kluczowe elementy —
+          od obudowy po przetworniki i ręcznie lutowaną zwrotnicę — zamiast składać
+          gotowe podzespoły innych dostawców.
+        </p></div>
+      </details>
+
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Z jakiego drewna Chario buduje obudowy?</h3></summary>
+        <div class="faq__body"><p class="body">
+          Z litego orzecha włoskiego, pozyskiwanego z plantacji w północno-wschodnich
+          Włoszech. Do produkcji trafiają wyłącznie drzewa co najmniej dwudziestoletnie.
+          Deski schną minimum sześć miesięcy, z czego pierwsze trzy na wolnym powietrzu,
+          a ich wilgotność kontroluje się co dwa tygodnie. Dopiero potem tnie się
+          je na klepki i łączy stolarskim zamkiem.
+        </p></div>
+      </details>
+
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Dlaczego w kolumnach Chario głośnik wysokotonowy bywa umieszczony pod nisko-średniotonowym?</h3></summary>
+        <div class="faq__body"><p class="body">
+          To celowy, odwrócony układ przetworników wynikający z badań
+          psychoakustycznych. Takie rozmieszczenie ogranicza wpływ odbić od podłogi
+          i porządkuje zależności fazowe. Dodatkowo punkt podziału zwrotnicy pada
+          w okolicach 1200–1500 Hz, czyli w zakresie, w którym ludzki słuch jest
+          najmniej wrażliwy na błędy fazy.
+        </p></div>
+      </details>
+
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Czym są technologie NRS, LFR, WMT i T38 Wave Guide?</h3></summary>
+        <div class="faq__body"><p class="body">
+          To cztery autorskie rozwiązania Chario. NRS (Near Reflective Surface)
+          wykorzystuje bliskość powierzchni odbijającej, podwajając sprawność
+          przy o połowę mniejszym wychyleniu membrany. LFR (Listening Fatigue Reduce)
+          dopasowuje rozkład energii do czułości ludzkiego słuchu, ograniczając
+          zmęczenie przy długim odsłuchu. WMT (Woofer Midrange Tweeter) to konfiguracja
+          zwrotnicy, w której średniotonowy pracuje w paśmie jednej oktawy.
+          T38 Wave Guide to falowód dużego formatu dla pomieszczeń bez adaptacji akustycznej.
+        </p></div>
+      </details>
+
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Czy kolumny Chario pasują do wnętrz rustykalnych i loftowych?</h3></summary>
+        <div class="faq__body"><p class="body">
+          Tak — to jedno z naturalnych środowisk tej marki. Obudowy z litego orzecha,
+          zaokrąglone krawędzie i brak kątów prostych sprawiają, że kolumna czyta się
+          jak element stolarki, a nie jak sprzęt elektroniczny. Ciepła barwa drewna
+          dobrze współgra z betonem, cegłą, spatynowanym tynkiem, lnem i starym drewnem,
+          typowymi dla wnętrz rustykalnych i industrialnych loftów.
+        </p></div>
+      </details>
+
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Dlaczego każda para kolumn Chario wygląda inaczej?</h3></summary>
+        <div class="faq__body"><p class="body">
+          Ponieważ obudowa jest z litego drewna, a nie z okleinowanej płyty.
+          Układ słojów, odcień i rysunek orzecha zależą od konkretnego drzewa
+          i konkretnej deski. Klepki tnie się z zachowaniem oryginalnego układu
+          słojów z pierwszego cięcia, więc rysunek biegnie spójnie przez całą obudowę —
+          ale dwie identyczne pary nie istnieją.
+        </p></div>
+      </details>
+
+      <details class="faq__item reveal">
+        <summary><h3 class="h3">Gdzie można posłuchać kolumn Chario?</h3></summary>
+        <div class="faq__body"><p class="body">
+          W Polsce autoryzowanym punktem sprzedaży Chario jest
+          <a href="https://audioplaza.pl/" rel="noopener external">audioplaza.pl</a>,
+          prowadzący dwa salony z wygłuszonymi salami odsłuchowymi: w Poznaniu
+          przy ul. Czechosłowackiej 106a i we Wrocławiu przy ul. Białowieskiej 65B.
+          Poza Polską marka jest dostępna w około czterdziestu krajach poprzez sieć
+          wyselekcjonowanych dystrybutorów; ich listę prowadzi producent na stronie
+          <a href="https://www.chariohifi.com/" rel="noopener external">chariohifi.com</a>.
+        </p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SALONY — autoryzowany punkt sprzedaży Chario w Polsce.
+     Dane zweryfikowane na chario.pl/blank oraz audioplaza.pl/kontakt.
+     Powielone w JSON-LD (dwa węzły Store) na dole dokumentu.
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="section section--showrooms" id="kontakt" aria-labelledby="cta-h">
+  <div class="wrap">
+
+    <header class="showrooms__head">
+      <p class="eyebrow reveal">Odsłuch</p>
+      <h2 class="display reveal" id="cta-h">Posłuchaj,<br />zanim uwierzysz.</h2>
+      <p class="lede reveal">
+        Żaden opis nie zastąpi dziesięciu minut z własną płytą. Chario można
+        usłyszeć w dwóch salonach z wygłuszonymi salami odsłuchowymi —
+        w Poznaniu i we Wrocławiu.
+      </p>
+
+      <p class="dealer reveal">
+        <img class="dealer__logo" src="/img/salony/audioplaza-logo-1219x190.png"
+             width="1219" height="190" loading="lazy" decoding="async"
+             alt="audioplaza.pl" />
+        <span class="dealer__note">Autoryzowany punkt sprzedaży Chario w Polsce</span>
+      </p>
+    </header>
+
+    <ul class="showrooms">
+
+      <li class="showroom reveal">
+        <a class="showroom__media" href="https://audioplaza.pl/salon_poznan"
+           rel="noopener external" tabindex="-1" aria-hidden="true">
+          <img src="/img/salony/poznan-1600x500.webp" width="1600" height="500"
+               loading="lazy" decoding="async"
+               alt="Sala odsłuchowa salonu audioplaza.pl w Poznaniu — ustroje akustyczne, drewniane lamele i zestaw stereo z kolumnami podłogowymi" />
+        </a>
+        <p class="showroom__brand">audioplaza<span class="showroom__tld">.pl</span></p>
+        <h3 class="showroom__city">
+          <a href="https://audioplaza.pl/salon_poznan" rel="noopener external">Poznań</a>
+        </h3>
+        <dl class="showroom__meta">
+          <div>
+            <dt>Adres</dt>
+            <dd><address>ul. Czechosłowacka&nbsp;106a<br />61-476 Poznań</address></dd>
+          </div>
+          <div>
+            <dt>Godziny</dt>
+            <dd>pon&ndash;pt: 10:00&ndash;18:00<br />sobota: 10:00&ndash;14:00</dd>
+          </div>
+        </dl>
+        <p class="showroom__contact">
+          <a href="tel:+48616496058">tel. 61 649 60 58</a>
+          <a href="mailto:sklep@audioplaza.pl">sklep@audioplaza.pl</a>
+        </p>
+      </li>
+
+      <li class="showroom reveal">
+        <a class="showroom__media" href="https://audioplaza.pl/salon_wroclaw"
+           rel="noopener external" tabindex="-1" aria-hidden="true">
+          <img src="/img/salony/wroclaw-1600x500.webp" width="1600" height="500"
+               loading="lazy" decoding="async"
+               alt="Salon audioplaza.pl we Wrocławiu — podświetlane białe regały ekspozycyjne z elektroniką i kolumna podłogowa w obudowie z orzecha" />
+        </a>
+        <p class="showroom__brand">audioplaza<span class="showroom__tld">.pl</span></p>
+        <h3 class="showroom__city">
+          <a href="https://audioplaza.pl/salon_wroclaw" rel="noopener external">Wrocław</a>
+        </h3>
+        <dl class="showroom__meta">
+          <div>
+            <dt>Adres</dt>
+            <dd><address>ul. Białowieska&nbsp;65B<br />54-234 Wrocław</address></dd>
+          </div>
+          <div>
+            <dt>Godziny</dt>
+            <dd>pon&ndash;pt: 10:00&ndash;18:00<br />sobota: nieczynne</dd>
+          </div>
+        </dl>
+        <p class="showroom__contact">
+          <a href="tel:+48668606636">tel. 668 606 636</a>
+          <a href="mailto:wroclaw@audioplaza.pl">wroclaw@audioplaza.pl</a>
+        </p>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="brand__word">Chario</span>
+      <p class="body">Włoska manufaktura kolumn głośnikowych. Mediolan, od 1975 roku.</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Nawigacja w stopce">
+      <ul>
+        <li><a href="#wnetrze">Wnętrze</a></li>
+        <li><a href="#marka">Marka</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#filozofia">Filozofia</a></li>
+        <li><a href="#rzemioslo">Rzemiosło</a></li>
+        <li><a href="#technologie">Technologie</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#kontakt">Salony</a></li>
+      </ul>
+    </nav>
+
+    <p class="site-footer__legal">
+      Chario w Polsce: <a href="https://audioplaza.pl/" rel="noopener external">audioplaza.pl</a>
+      — autoryzowany punkt sprzedaży, salony w Poznaniu i we Wrocławiu.
+      Oficjalny serwis producenta:
+      <a href="https://www.chariohifi.com/" rel="noopener external">chariohifi.com</a>.
+      Znaki towarowe i zdjęcia produktowe należą do Chario S.r.l.
+    </p>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     STRUCTURED DATA (JSON-LD)
+     Graf: Organization (encja marki) + WebSite + WebPage + FAQPage.
+     Treść FAQ musi odpowiadać sekcji #faq powyżej.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.chariohifi.com/#organization",
+      "name": "Chario",
+      "legalName": "Chario S.r.l.",
+      "alternateName": "Chario Loudspeakers",
+      "url": "https://www.chariohifi.com/",
+      "email": "info@chario.it",
+      "foundingDate": "1975-04",
+      "slogan": "Science is our goal, listening is your target.",
+      "description": "Włoska manufaktura audio założona w 1975 roku w Mediolanie. Projektuje i ręcznie buduje we Włoszech kolumny głośnikowe Hi-Fi i High-End w obudowach z litego orzecha włoskiego.",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Carlo Vicenzetto"
+        },
+        {
+          "@type": "Person",
+          "name": "Mario Marcello Murace"
+        }
+      ],
+      "foundingLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mediolan",
+          "addressCountry": "IT"
+        }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mediolan",
+        "addressRegion": "Lombardia",
+        "addressCountry": "IT"
+      },
+      "vatID": "IT13952260969",
+      "knowsAbout": [
+        "psychoakustyka",
+        "elektroakustyka",
+        "kolumny głośnikowe High-End",
+        "obudowy z litego drewna orzechowego",
+        "ręczna produkcja przetworników"
+      ],
+      "sameAs": [
+        "https://www.chariohifi.com/",
+        "https://www.instagram.com/chario.italy/",
+        "https://www.facebook.com/chario.italy"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://chario.pl/#website",
+      "url": "https://chario.pl/",
+      "name": "Chario — włoska manufaktura kolumn głośnikowych",
+      "inLanguage": "pl-PL",
+      "about": {
+        "@id": "https://www.chariohifi.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://chario.pl/#webpage",
+      "url": "https://chario.pl/",
+      "name": "Chario — włoska manufaktura kolumn głośnikowych z Mediolanu od 1975",
+      "description": "Historia, filozofia dźwięku, rzemiosło i design marki Chario — włoskiej manufaktury kolumn głośnikowych działającej w Mediolanie od 1975 roku.",
+      "inLanguage": "pl-PL",
+      "isPartOf": {
+        "@id": "https://chario.pl/#website"
+      },
+      "about": {
+        "@id": "https://www.chariohifi.com/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://chario.pl/img/walnut-macro-1800x937.jpg",
+        "width": 1800,
+        "height": 937,
+        "caption": "Makro boku kolumny Chario — rysunek słojów litego orzecha włoskiego"
+      },
+      "mentions": [
+        {
+          "@id": "https://chario.pl/#salon-poznan"
+        },
+        {
+          "@id": "https://chario.pl/#salon-wroclaw"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://chario.pl/#faq",
+      "inLanguage": "pl-PL",
+      "isPartOf": {
+        "@id": "https://chario.pl/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest Chario?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chario to włoska manufaktura audio z Mediolanu, założona w 1975 roku, specjalizująca się w kolumnach głośnikowych Hi-Fi i High-End. Firma sama projektuje przetworniki, zwrotnice i obudowy, a całą produkcję prowadzi we Włoszech. Obudowy powstają z litego orzecha włoskiego."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kiedy i przez kogo powstało Chario?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Firma powstała w kwietniu 1975 roku w Mediolanie. Założyli ją dwaj inżynierowie: Carlo „Charlie” Vicenzetto i Mario Marcello Murace. Nazwa marki jest zbitką ich imion — CHArlie i maRIO. Chario działa osiem lat dłużej niż Sonus Faber i należy do najstarszych włoskich producentów kolumn wysokiej klasy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gdzie produkowane są kolumny Chario?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W całości we Włoszech, w zakładzie w rejonie Mediolanu. Chario należy do wąskiego grona firm, które wykonują u siebie wszystkie kluczowe elementy — od obudowy po przetworniki i ręcznie lutowaną zwrotnicę — zamiast składać gotowe podzespoły innych dostawców."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Z jakiego drewna Chario buduje obudowy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Z litego orzecha włoskiego, pozyskiwanego z plantacji w północno-wschodnich Włoszech. Do produkcji trafiają wyłącznie drzewa co najmniej dwudziestoletnie. Deski schną minimum sześć miesięcy, z czego pierwsze trzy na wolnym powietrzu, a ich wilgotność kontroluje się co dwa tygodnie. Dopiero potem tnie się je na klepki i łączy stolarskim zamkiem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dlaczego w kolumnach Chario głośnik wysokotonowy bywa umieszczony pod nisko-średniotonowym?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To celowy, odwrócony układ przetworników wynikający z badań psychoakustycznych. Takie rozmieszczenie ogranicza wpływ odbić od podłogi i porządkuje zależności fazowe. Dodatkowo punkt podziału zwrotnicy pada w okolicach 1200–1500 Hz, czyli w zakresie, w którym ludzki słuch jest najmniej wrażliwy na błędy fazy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czym są technologie NRS, LFR, WMT i T38 Wave Guide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To cztery autorskie rozwiązania Chario. NRS (Near Reflective Surface) wykorzystuje bliskość powierzchni odbijającej, podwajając sprawność przy o połowę mniejszym wychyleniu membrany. LFR (Listening Fatigue Reduce) dopasowuje rozkład energii do czułości ludzkiego słuchu, ograniczając zmęczenie przy długim odsłuchu. WMT (Woofer Midrange Tweeter) to konfiguracja zwrotnicy, w której średniotonowy pracuje w paśmie jednej oktawy. T38 Wave Guide to falowód dużego formatu dla pomieszczeń bez adaptacji akustycznej."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy kolumny Chario pasują do wnętrz rustykalnych i loftowych?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak — to jedno z naturalnych środowisk tej marki. Obudowy z litego orzecha, zaokrąglone krawędzie i brak kątów prostych sprawiają, że kolumna czyta się jak element stolarki, a nie jak sprzęt elektroniczny. Ciepła barwa drewna dobrze współgra z betonem, cegłą, spatynowanym tynkiem, lnem i starym drewnem, typowymi dla wnętrz rustykalnych i industrialnych loftów."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dlaczego każda para kolumn Chario wygląda inaczej?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ponieważ obudowa jest z litego drewna, a nie z okleinowanej płyty. Układ słojów, odcień i rysunek orzecha zależą od konkretnego drzewa i konkretnej deski. Klepki tnie się z zachowaniem oryginalnego układu słojów z pierwszego cięcia, więc rysunek biegnie spójnie przez całą obudowę — ale dwie identyczne pary nie istnieją."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gdzie można posłuchać kolumn Chario?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W Polsce autoryzowanym punktem sprzedaży Chario jest audioplaza.pl, prowadzący dwa salony z wygłuszonymi salami odsłuchowymi: w Poznaniu przy ul. Czechosłowackiej 106a i we Wrocławiu przy ul. Białowieskiej 65B. Poza Polską marka jest dostępna w około czterdziestu krajach poprzez sieć wyselekcjonowanych dystrybutorów; ich listę prowadzi producent na stronie chariohifi.com."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://audioplaza.pl/#organization",
+      "name": "audioplaza.pl",
+      "url": "https://audioplaza.pl/",
+      "description": "Salon audio-video z siedzibą w Poznaniu i Wrocławiu. Autoryzowany punkt sprzedaży kolumn Chario w Polsce.",
+      "logo": "https://chario.pl/img/salony/audioplaza-logo-1219x190.png",
+      "sameAs": [
+        "https://audioplaza.pl/"
+      ]
+    },
+    {
+      "@type": "Store",
+      "@id": "https://chario.pl/#salon-poznan",
+      "name": "audioplaza.pl Poznań",
+      "description": "Salon audio z wygłuszoną salą odsłuchową. Autoryzowany punkt sprzedaży kolumn Chario w Poznań.",
+      "url": "https://audioplaza.pl/salon_poznan",
+      "image": "https://chario.pl/img/salony/poznan-1600x500.webp",
+      "telephone": "+48616496058",
+      "email": "sklep@audioplaza.pl",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ul. Czechosłowacka 106a",
+        "postalCode": "61-476",
+        "addressLocality": "Poznań",
+        "addressCountry": "PL"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "10:00",
+          "closes": "14:00"
+        }
+      ],
+      "parentOrganization": {
+        "@id": "https://audioplaza.pl/#organization"
+      },
+      "brand": {
+        "@id": "https://www.chariohifi.com/#organization"
+      }
+    },
+    {
+      "@type": "Store",
+      "@id": "https://chario.pl/#salon-wroclaw",
+      "name": "audioplaza.pl Wrocław",
+      "description": "Salon audio z wygłuszoną salą odsłuchową. Autoryzowany punkt sprzedaży kolumn Chario w Wrocław.",
+      "url": "https://audioplaza.pl/salon_wroclaw",
+      "image": "https://chario.pl/img/salony/wroclaw-1600x500.webp",
+      "telephone": "+48668606636",
+      "email": "wroclaw@audioplaza.pl",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ul. Białowieska 65B",
+        "postalCode": "54-234",
+        "addressLocality": "Wrocław",
+        "addressCountry": "PL"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "parentOrganization": {
+        "@id": "https://audioplaza.pl/#organization"
+      },
+      "brand": {
+        "@id": "https://www.chariohifi.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+
+</body>
 </html>

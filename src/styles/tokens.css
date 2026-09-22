@@ -1,0 +1,64 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   TOKENY — jedno źródło prawdy dla koloru, typografii i rytmu.
+   Motyw domyślny: ciemny. Sekcja .theme-light nadpisuje tylko kolory,
+   dzięki czemu te same komponenty działają na obu tłach.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Kolor ────────────────────────────────────────────────────────── */
+  --ink:            #0B0907;   /* tło główne, ciepła czerń          */
+  --ink-2:          #13100C;   /* powierzchnia wyniesiona           */
+  --cream:          #EFE9DF;   /* tekst podstawowy na ciemnym       */
+  --cream-dim:      #9A8D7E;   /* tekst pomocniczy  (6.2:1 na --ink) */
+  --brass:          #C08A4B;   /* akcent            (6.6:1 na --ink) */
+  --brass-soft:     rgba(192, 138, 75, 0.16);
+  --line:           rgba(239, 233, 223, 0.10);
+  --line-accent:    rgba(192, 138, 75, 0.26);
+
+  /* ── Typografia ───────────────────────────────────────────────────── */
+  --font-display: 'Fraunces', 'Georgia', 'Times New Roman', serif;
+  --font-body:    'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fraunces jest zmienny. SOFT zaokrągla zakończenia kresek — to on odpowiada
+     za „obłość". WONK podmienia litery na krzywsze warianty; 0 = spokojnie,
+     1 = wyraźnie charakterny. Podkręć, jeśli ma być bardziej odjechane. */
+  --wght-display: 400;
+  --soft:         60;
+  --wonk:         0;
+
+  --fs-label:   0.6875rem;                                        /* 11px  */
+  --fs-body:    clamp(1rem,     0.97rem + 0.15vw, 1.0625rem);     /* 16→17 */
+  --fs-lede:    clamp(1.1875rem, 1.06rem + 0.6vw, 1.5rem);        /* 19→24 */
+  --fs-h3:      clamp(1.1875rem, 1.09rem + 0.45vw, 1.4375rem);    /* 19→23 */
+  --fs-h2:      clamp(2.1rem,   1.45rem + 2.7vw,  3.9rem);        /* 34→62 */
+  --fs-display: clamp(2.6rem,   1.5rem + 4.7vw,   6rem);          /* 42→96  */
+
+  --lh-tight: 1.02;
+  --lh-snug:  1.28;
+  --lh-body:  1.75;
+
+  --track-label: 0.3em;
+  --track-tight: -0.025em;
+
+  /* ── Rytm i wymiary ───────────────────────────────────────────────── */
+  --gutter:  clamp(1.25rem, 0.75rem + 2.4vw, 4rem);
+  --section: clamp(3.25rem, 2rem + 5vw,    6.5rem);
+  --maxw:       1320px;
+  --maxw-text:  68ch;
+
+  /* ── Ruch ─────────────────────────────────────────────────────────── */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ── Wariant jasny: „światło warsztatu" w środku strony ─────────────── */
+.theme-light {
+  --ink:         #F4EFE6;
+  --ink-2:       #EBE3D5;
+  --cream:       #211B15;
+  --cream-dim:   #6B5D4E;   /* 5.4:1 na --ink  */
+  --brass:       #835921;   /* 5.4:1 na --ink, 4.8:1 na --ink-2 */
+  --brass-soft:  rgba(131, 89, 33, 0.12);
+  --line:        rgba(33, 27, 21, 0.14);
+  --line-accent: rgba(131, 89, 33, 0.30);
+}

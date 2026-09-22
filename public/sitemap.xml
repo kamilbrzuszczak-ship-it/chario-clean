@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://chario.pl/</loc>
+    <lastmod>2026-09-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://chario.pl/img/hero-aviator-1273x1800.jpg</image:loc>
+      <image:title>Monitory Chario Aviator w obudowach z litego orzecha</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://chario.pl/img/img_10_1920x1285.jpg</image:loc>
+      <image:title>Stolarnia Chario pod Mediolanem</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://chario.pl/img/walnut-macro-1800x937.jpg</image:loc>
+      <image:title>Makro słojów litego orzecha w obudowie Chario</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://chario.pl/img/img_8_1700x1001.jpg</image:loc>
+      <image:title>Kolumny Chario w industrialnym lofcie</image:title>
+    </image:image>
+  </url>
+</urlset>

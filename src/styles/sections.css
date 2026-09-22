@@ -1,0 +1,491 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   SEKCJE — układy specyficzne dla poszczególnych rozdziałów strony
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Marka: tabela faktów ───────────────────────────────────────────── */
+.section--intro .lede  { margin-bottom: 2rem; max-width: 54ch; }
+.section--intro .h2    { margin-bottom: 2.5rem; }
+
+.factsheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0 clamp(2rem, 1rem + 3vw, 4rem);
+  margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+}
+.factsheet > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.factsheet dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  line-height: 1.6;
+}
+.factsheet dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--cream);
+}
+
+/* ── Historia: oś czasu ─────────────────────────────────────────────── */
+.history {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  align-items: start;
+}
+.history__aside { position: sticky; top: 7rem; }
+
+.history__figure { margin-top: 2.5rem; }
+.history__figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  filter: brightness(0.78) saturate(0.85);
+}
+.history__figure figcaption,
+.craft__gallery figcaption,
+.interior-hero figcaption,
+.gallery figcaption {
+  margin-top: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--cream-dim);
+}
+
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline__item {
+  position: relative;
+  padding: 0 0 clamp(2.5rem, 1.5rem + 3vw, 4rem) clamp(1.75rem, 1rem + 2vw, 3rem);
+  border-left: 1px solid var(--line);
+}
+.timeline__item:last-child { padding-bottom: 0; border-left-color: transparent; }
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 7px;
+  height: 7px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: var(--brass);
+}
+.timeline__year {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 0.875rem;
+}
+.timeline .h3 { margin-bottom: 0.875rem; }
+
+/* ── Filozofia: cytat na zdjęciu ────────────────────────────────────── */
+.section--philosophy { padding-top: 0; }
+
+.pullquote {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(26rem, 20rem + 22vw, 40rem);
+  margin: 0 0 var(--section);
+  overflow: hidden;
+  isolation: isolate;
+}
+.pullquote__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: brightness(0.6) contrast(1.05);
+}
+.pullquote::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    var(--ink) 0%,
+    rgba(11, 9, 7, 0.45) 30%,
+    rgba(11, 9, 7, 0.55) 70%,
+    var(--ink) 100%
+  );
+}
+.pullquote__text {
+  margin: 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+.pullquote__text p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.75rem, 0.9rem + 3.6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: var(--track-tight);
+  color: var(--cream);
+  text-shadow: 0 2px 40px rgba(11, 9, 7, 0.8);
+}
+.pullquote__cite {
+  position: absolute;
+  bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding-inline: var(--gutter);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* ── Rzemiosło (sekcja jasna) ───────────────────────────────────────── */
+.craft__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 3vw, 5rem);
+  align-items: end;
+}
+.craft__intro { max-width: 44ch; }
+
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+.step {
+  background: var(--ink);
+  padding: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+  transition: background 0.4s var(--ease);
+}
+.step:hover { background: var(--ink-2); }
+.step__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--brass);
+  margin-bottom: 1.5rem;
+}
+.step .h3 { margin-bottom: 0.75rem; }
+.step .body { font-size: 0.9375rem; }
+
+.craft__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+.craft__gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* ── Technologie ────────────────────────────────────────────────────── */
+.techgrid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  /* Sztywne 3 kolumny, nie auto-fit: rząd ma się nie łamać. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+.tech {
+  background: var(--ink);
+  padding: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
+  transition: background 0.4s var(--ease);
+}
+.tech:hover { background: var(--ink-2); }
+.tech__tag {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--brass);
+  margin-bottom: 1.75rem;
+}
+.tech .h3 { margin-bottom: 0.875rem; }
+.tech .body { font-size: 0.9375rem; }
+
+.materials {
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+.materials .h3 { margin-bottom: 1.75rem; }
+.materials__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem clamp(1.5rem, 1rem + 2vw, 3rem);
+  font-size: 0.9375rem;
+  color: var(--cream-dim);
+}
+.materials__list li {
+  padding-left: 1.25rem;
+  position: relative;
+  line-height: 1.6;
+}
+.materials__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 1px;
+  background: var(--brass);
+}
+.materials__list strong { color: var(--cream); font-weight: 500; }
+
+/* ── Wnętrze ────────────────────────────────────────────────────────── */
+.interior-hero {
+  margin: clamp(3rem, 2rem + 3vw, 5rem) 0;
+}
+.interior-hero img {
+  width: 100%;
+  aspect-ratio: 17 / 10;
+  object-fit: cover;
+}
+.interior-hero figcaption {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.rooms {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+}
+.room img {
+  width: 100%;
+  aspect-ratio: 323 / 202;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+  filter: brightness(0.9) saturate(0.95);
+  transition: filter 0.5s var(--ease);
+}
+.room:hover img { filter: none; }
+.room .h3 { margin-bottom: 0.625rem; }
+.room .body { font-size: 0.9375rem; }
+
+/* ── Galeria ────────────────────────────────────────────────────────── */
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-auto-rows: minmax(0, auto);
+  gap: clamp(0.75rem, 0.4rem + 1vw, 1.5rem);
+  max-width: var(--maxw);
+  margin: clamp(2.5rem, 1.5rem + 3vw, 4rem) auto 0;
+  padding-inline: var(--gutter);
+}
+.gallery__item { margin: 0; }
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--ink-2);
+  transition: scale 0.8s var(--ease), filter 0.5s var(--ease);
+  filter: brightness(0.88);
+}
+.gallery__item:hover img { scale: 1.03; filter: none; }
+.gallery__item--tall {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+}
+.gallery__item--tall img { flex: 1; min-height: 0; }
+.gallery__item:not(.gallery__item--tall) img { aspect-ratio: 16 / 10; }
+/* Kadr nie może uciec poza tile przy skalowaniu na hover. */
+.gallery__item { overflow: hidden; }
+.gallery figcaption { padding-inline: 0.25rem; }
+
+/* ── FAQ ────────────────────────────────────────────────────────────── */
+.faq {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  border-top: 1px solid var(--line);
+  max-width: 62rem;
+}
+.faq__item { border-bottom: 1px solid var(--line); }
+
+.faq__item summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(1.25rem, 1rem + 0.6vw, 1.75rem);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s var(--ease);
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary .h3 { font-weight: 400; transition: color 0.2s var(--ease); }
+.faq__item summary:hover .h3 { color: var(--brass); }
+
+.faq__item summary::after {
+  content: '';
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: 0.4em;
+  background:
+    linear-gradient(var(--brass), var(--brass)) center / 100% 1px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) center / 1px 100% no-repeat;
+  transition: rotate 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.faq__item[open] summary::after { rotate: 45deg; opacity: 0.6; }
+
+.faq__body { padding-bottom: 1.75rem; }
+.faq__body .body { max-width: 62ch; }
+
+/* ── Salony ─────────────────────────────────────────────────────────── */
+.showrooms__head { text-align: center; }
+.showrooms__head .eyebrow { justify-content: center; }
+.showrooms__head .display { margin-bottom: 1.75rem; }
+.showrooms__head .lede { margin-inline: auto; max-width: 42ch; }
+
+/* Znak dealera. Logo jest bitmapą z białym „audio" i „.pl" — działa
+   wyłącznie na ciemnym tle, dlatego nie ma tu żadnej podkładki. */
+.dealer {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+}
+.dealer__logo {
+  width: auto;
+  height: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+.dealer__note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  text-align: center;
+}
+
+.showrooms {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.showroom__media {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+}
+.showroom__media img {
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  object-fit: cover;
+  /* Salon wrocławski jest jasny — lekkie przygaszenie spina oba kadry
+     z ciemną stroną, pełne kolory wracają na hover. */
+  filter: brightness(0.82) saturate(0.92);
+  transition: filter 0.5s var(--ease), scale 0.8s var(--ease);
+}
+.showroom:hover .showroom__media img { filter: none; scale: 1.02; }
+
+.showroom__brand {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.24em;
+  text-transform: lowercase;
+  color: var(--cream-dim);
+  margin-bottom: 0.5rem;
+}
+/* Czerwień to kolor marki audioplaza.pl, nie mosiądz Chario —
+   celowo jedyne takie miejsce na stronie. */
+.showroom__tld { color: #E31E24; }
+
+.showroom__city {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: var(--track-tight);
+  color: var(--cream);
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' var(--soft), 'WONK' var(--wonk);
+  margin-bottom: 1.75rem;
+}
+.showroom__city a { text-decoration: none; transition: color 0.2s var(--ease); }
+.showroom__city a:hover { color: var(--brass); }
+
+.showroom__meta > div {
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+.showroom__meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  line-height: 1.7;
+}
+.showroom__meta dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--cream);
+}
+.showroom__meta address { font-style: normal; }
+
+.showroom__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-accent);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+.showroom__contact a {
+  color: var(--brass);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.showroom__contact a:hover {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
