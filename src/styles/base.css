@@ -1,0 +1,200 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   BASE — reset, typografia bazowa, dostępność
+   ═══════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Kotwice nie chowają się pod przyklejonym nagłówkiem. */
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* `clip`, nie `hidden`: hidden zrobiłby z <body> kontener przewijania
+     i zepsuł position:sticky w osi bocznej historii. */
+  overflow-x: clip;
+}
+
+img, picture, svg, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a { color: inherit; }
+
+button { font: inherit; color: inherit; }
+
+::selection {
+  background: var(--brass);
+  color: var(--ink);
+}
+
+/* ── Fokus: jeden spójny pierścień w całym serwisie ─────────────────── */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Skip link ──────────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -120%;
+  z-index: 200;
+  padding: 0.75rem 1.5rem;
+  background: var(--brass);
+  color: #0B0907;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: translate 0.2s var(--ease);
+}
+.skip-link:focus-visible { translate: -50% 0; }
+
+/* ═══ TYPOGRAFIA ══════════════════════════════════════════════════════ */
+
+.display,
+.h2 {
+  font-family: var(--font-display);
+  font-weight: var(--wght-display);
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' var(--soft), 'WONK' var(--wonk);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-tight);
+  color: var(--cream);
+  text-wrap: balance;
+}
+.display { font-size: var(--fs-display); }
+.h2      { font-size: var(--fs-h2); }
+
+.h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' var(--soft), 'WONK' var(--wonk);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+
+.lede {
+  font-family: var(--font-display);
+  font-size: var(--fs-lede);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' var(--soft), 'WONK' var(--wonk);
+  line-height: 1.42;
+  color: var(--cream);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--cream-dim);
+  max-width: var(--maxw-text);
+  text-wrap: pretty;
+}
+.body strong { color: var(--cream); font-weight: 500; }
+.body em     { color: var(--cream); font-style: italic; }
+.body a {
+  color: var(--brass);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.body a:hover { color: var(--cream); }
+
+/* ── Etykieta sekcji ────────────────────────────────────────────────── */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1.5rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.tm { font-size: 0.6em; vertical-align: 0.5em; }
+
+/* ═══ UKŁAD ═══════════════════════════════════════════════════════════ */
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section);
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+}
+
+.cols {
+  display: grid;
+  /* Sztywne 3 kolumny, nie auto-fit: rząd ma się nie łamać. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+.cols--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.cols .h3 { margin-bottom: 0.875rem; }
+
+/* ═══ ANIMACJA WEJŚCIA ════════════════════════════════════════════════ */
+
+/* Domyślnie widoczne. Ukrywamy dopiero, gdy JS potwierdzi, że działa
+   (klasa .js dopisywana inline w <head>) — bez JS treść zostaje na ekranie. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition-duration: 0.01ms; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

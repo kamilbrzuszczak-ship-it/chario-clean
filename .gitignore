@@ -1,0 +1,22 @@
+# zależności
+node_modules/
+
+# artefakty builda
+dist/
+dist-ssr/
+*.local
+
+# logi
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# edytory i system
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# robocze zrzuty ekranu upuszczone w katalogu projektu
+/Pasted*.png

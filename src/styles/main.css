@@ -1,0 +1,9 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   CHARIO — arkusz główny
+   Kolejność ma znaczenie: tokeny → baza → komponenty → sekcje → RWD.
+   ═══════════════════════════════════════════════════════════════════════ */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './sections.css';
+@import './responsive.css';
